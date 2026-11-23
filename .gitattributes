@@ -1,0 +1,8 @@
+# Line endings: LF in the repository and in checkouts, except the Windows batch
+# launcher (cmd.exe needs CRLF for its labels / goto / call).
+* text=auto eol=lf
+*.bat text eol=crlf
+
+# binary assets
+*.png binary
+*.ico binary

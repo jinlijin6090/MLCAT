@@ -1,0 +1,38 @@
+# ── local runtime / data that must never be committed or released ──
+# user settings (may contain a Materials Project API key)
+config/
+# model weights (UMA/OCP checkpoints; FAIR Chemistry License, not redistributed)
+model_bundle/
+*.pt
+*.ckpt
+# bundled conda runtime of the portable build
+miniforge3/
+README_PORTABLE.txt
+
+# ── Python build artefacts ──
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ── outputs written by the app ──
+*.seproj
+*.aselmdb
+*.aselmdb-lock
+*.db
+
+# ── tooling / OS ──
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

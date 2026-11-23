@@ -1,0 +1,131 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlcat"
+dynamic = ["version"]          # single source: mlcat/__init__.py (__version__)
+description = "Surface-energy prediction and Wulff construction of intermetallic nanoparticles with pretrained machine-learning force fields (fairchem UMA) or DFT: a desktop GUI with MLFF-versus-DFT benchmarking, and a Python API / command line without GUI dependencies."
+readme = "README.md"
+# the pinned, tested dependency set (fairchem-core 2.20, numpy 2.4, scipy 1.17,
+# pymatgen 2026.5, mp-api 0.46) needs Python >= 3.11; tested with 3.12
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Jin Li" },
+  { name = "Gunnar Sly" },
+  { name = "Michael J. Janik" },
+]
+keywords = [
+  "surface energy",
+  "Wulff construction",
+  "intermetallic",
+  "nanoparticles",
+  "machine-learning force field",
+  "MLIP",
+  "MLFF benchmark",
+  "fairchem",
+  "UMA",
+  "DFT",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Chemistry",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+]
+
+# NOTE: torch is intentionally NOT listed — install the CUDA build from the
+# PyTorch index first (e.g. `pip install torch==2.8.0 --index-url
+# https://download.pytorch.org/whl/cu128`, or use environment.yml); fairchem-core
+# then uses the already-installed torch instead of pulling a CPU wheel.
+# fairchem-core also brings lmdb + ase-db-backends (used for the optional
+# .aselmdb export on the DFT Dataset page) and huggingface-hub (UMA download).
+# These are lower bounds only; environment.yml pins the tested versions.
+#
+# The base install is the Python API + command line (mlcat.api, `mlcat run …`)
+# with no GUI dependency. Extras:
+#   mlcat[gui]  the desktop app (Qt, 3-D viewers, plots)
+#   mlcat[uma]  fairchem UMA force field
+#   mlcat[mp]   Materials Project lookups
+#   mlcat[all]  everything above (the complete desktop app)
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "ase>=3.23",
+  "pymatgen>=2024.6",
+]
+
+[project.optional-dependencies]
+gui = [
+  "PySide6>=6.6",
+  "matplotlib>=3.8",
+  "plotly>=5.22",
+  "pyvista>=0.44",
+  "pyvistaqt>=0.11",
+  "vtk>=9.3",
+]
+uma = ["fairchem-core>=2.13"]
+mp = ["mp-api>=0.41"]
+all = [
+  "PySide6>=6.6",
+  "matplotlib>=3.8",
+  "plotly>=5.22",
+  "pyvista>=0.44",
+  "pyvistaqt>=0.11",
+  "vtk>=9.3",
+  "fairchem-core>=2.13",
+  "mp-api>=0.41",
+]
+test = ["pytest>=7"]
+# Tools used only to (re)generate dev artifacts, not needed at runtime:
+#   pillow      -> mlcat/tools/make_icon.py       (regenerate the app icon)
+#   conda-pack  -> mlcat/tools/build_portable.py  (build a portable bundle)
+dev = ["pillow>=10", "conda-pack>=0.7", "pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/jinlijin6090/mlcat"
+
+[project.scripts]
+mlcat = "mlcat.cli:main"
+
+[project.gui-scripts]
+mlcat-gui = "mlcat.cli:gui_main"
+
+[tool.setuptools]
+# data-only folders (examples, app assets) are listed as packages too, so
+# setuptools ships their files through package-data without warnings
+packages = [
+  "mlcat",
+  "mlcat.api",
+  "mlcat.app",
+  "mlcat.app.assets",
+  "mlcat.app.pages",
+  "mlcat.app.tabs",
+  "mlcat.core",
+  "mlcat.examples",
+  "mlcat.tools",
+]
+
+[tool.setuptools.dynamic]
+version = { attr = "mlcat.__version__" }
+
+[tool.setuptools.package-data]
+"mlcat.examples" = ["*"]
+"mlcat.app.assets" = ["*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "uma: needs fairchem-core and local UMA weights (skipped otherwise)",
+  "gui: needs PySide6 (runs the desktop app offscreen; skipped otherwise)",
+]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning",
+                  "ignore::FutureWarning", "ignore::PendingDeprecationWarning"]

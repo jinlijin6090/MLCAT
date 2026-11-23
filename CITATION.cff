@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: >-
+  If you use mlcat in your research, please cite the paper listed under
+  "preferred-citation" and, where appropriate, this software.
+type: software
+title: "mlcat: surface energy and Wulff construction with machine-learning potentials"
+version: 1.0.0
+# date-released: YYYY-MM-DD        # <- fill in at release
+license: MIT
+authors:
+  - family-names: Li
+    given-names: Jin
+    affiliation: The Pennsylvania State University
+  - family-names: Sly
+    given-names: Gunnar
+    affiliation: The Pennsylvania State University
+  - family-names: Janik
+    given-names: Michael J.
+    affiliation: The Pennsylvania State University
+repository-code: "https://github.com/jinlijin6090/mlcat"
+keywords:
+  - surface energy
+  - Wulff construction
+  - intermetallic nanoparticles
+  - machine-learning force fields
+  - fairchem UMA
+  - DFT benchmark
+abstract: >-
+  Desktop application and Python package (API and command line) implementing
+  the workflow of "Leveraging Pretrained Machine Learning Models for Surface
+  Energy Prediction and Wulff Construction of Intermetallic Nanoparticles":
+  slab generation, relaxation with pretrained machine-learning force fields
+  (fairchem UMA by default) or DFT input preparation, surface energies by three
+  methods, Wulff construction, and direct MLFF-versus-DFT energy/force
+  benchmarking.
+preferred-citation:
+  type: article
+  title: >-
+    Leveraging Pretrained Machine Learning Models for Surface Energy Prediction
+    and Wulff Construction of Intermetallic Nanoparticles
+  authors:
+    - family-names: Li
+      given-names: Jin
+      affiliation: The Pennsylvania State University
+    - family-names: Sly
+      given-names: Gunnar
+      affiliation: The Pennsylvania State University
+    - family-names: Janik
+      given-names: Michael J.
+      affiliation: The Pennsylvania State University
+  # PLACEHOLDERS - fill in once the paper is published:
+  # journal: <journal name>
+  # year: <year>
+  # volume: <volume>
+  # start: <first page or article number>
+  # doi: 10.xxxx/xxxxxxx

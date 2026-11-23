@@ -1,0 +1,4 @@
+# Files for the source distribution (sdist) in addition to the package itself.
+include LICENSE README.md TUTORIAL.md CHANGELOG.md CITATION.cff
+include environment.yml run_mlcat.bat
+recursive-include tests *.py
