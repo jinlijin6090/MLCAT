@@ -4,6 +4,19 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+- With PySide6 6.12.0 the desktop app and the GUI self-tests could crash when
+  the interpreter exited (segmentation fault or "pure virtual method called"),
+  after all work had finished. PySide6 6.12.0 keeps some widgets marked as
+  Python-owned after Qt re-parents them, and its exit-time cleanup then
+  destroyed their windows twice. `mlcat` and the self-test tools now delete
+  their windows before Python exits (`mlcat.app.release_widgets`).
+- A duplicate `"Pt"` key in the slab viewer's covalent-radius table, an
+  annotation that referenced the lazily imported plotly module, and unused
+  imports in the tests.
+
 ## [1.0.0] — clean surface-energy release
 
 First public release, scoped to the workflow of *"Leveraging Pretrained Machine

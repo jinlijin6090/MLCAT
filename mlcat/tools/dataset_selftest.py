@@ -328,7 +328,11 @@ def main():
     from PySide6 import QtWidgets
     app = QtWidgets.QApplication.instance() or QtWidgets.QApplication([])
     _ = app
-    n = run()
+    try:
+        n = run()
+    finally:
+        from mlcat.app import release_widgets
+        release_widgets()  # before interpreter exit (PySide6 6.12 crash on exit)
     print(f"DATASET SELFTEST: ALL PASS ({n} groups)")
 
 

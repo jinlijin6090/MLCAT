@@ -110,6 +110,8 @@ def main():
         assert os.path.exists(csvp) and os.path.getsize(csvp) > 0, "CSV not written"
         print("[8] CSV export OK ->", os.path.basename(csvp))
 
+    from mlcat.app import release_widgets
+    release_widgets()      # before interpreter exit (PySide6 6.12 crash on exit)
     print("\nHEADLESS E2E: ALL PASS")
 
 

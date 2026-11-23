@@ -91,4 +91,7 @@ out["wulff_api"] = [f"{w.weighted_surface_energy:.4f}", f"{w.anisotropy:.4f}",
 
 with open(out_path, "w", encoding="utf-8") as fh:
     json.dump(out, fh, indent=1)
+
+from mlcat.app import release_widgets                       # noqa: E402
+release_widgets()          # before interpreter exit (PySide6 6.12 crash on exit)
 print("done")

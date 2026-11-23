@@ -55,7 +55,10 @@ def gui_main():
         print("[mlcat] self-test: window built OK, theme =", mode)
         QtCore.QTimer.singleShot(1500, app.quit)
 
-    sys.exit(app.exec())
+    rc = app.exec()
+    from mlcat.app import release_widgets
+    release_widgets()      # before interpreter exit (PySide6 6.12 crash on exit)
+    sys.exit(rc)
 
 
 def main(argv=None):

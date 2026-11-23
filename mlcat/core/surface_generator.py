@@ -8,6 +8,8 @@ GUI/plotting packages).
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import numpy as np
 from ase.constraints import FixAtoms
 from pymatgen.core import Structure
@@ -16,6 +18,9 @@ from pymatgen.core.surface import (
     get_symmetrically_distinct_miller_indices,
 )
 from pymatgen.io.ase import AseAtomsAdaptor
+
+if TYPE_CHECKING:                    # annotations only; plotly stays optional
+    import plotly.graph_objects as go
 
 # CPK-like color map (element symbol -> hex color)
 _CPK_COLORS: dict[str, str] = {
@@ -42,7 +47,7 @@ _COVALENT_RADII: dict[str, float] = {
     "Cl": 1.02, "Fe": 1.32, "Cu": 1.32, "Pd": 1.39, "Pt": 1.36, "Au": 1.36,
     "Ag": 1.45, "Al": 1.21, "Ti": 1.60, "Ni": 1.24, "Co": 1.26, "Cr": 1.39,
     "Mn": 1.61, "Zn": 1.22, "Si": 1.11, "Ge": 1.20, "Sn": 1.39, "Mo": 1.54,
-    "W": 1.62, "Ir": 1.41, "Ru": 1.46, "Rh": 1.42, "Pt": 1.36, "Sb": 1.39,
+    "W": 1.62, "Ir": 1.41, "Ru": 1.46, "Rh": 1.42, "Sb": 1.39,
 }
 _DEFAULT_RADIUS = 1.20
 

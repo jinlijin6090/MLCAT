@@ -1,5 +1,4 @@
 """The three surface-energy formulas against hand calculations."""
-import numpy as np
 import pytest
 from pymatgen.core import Lattice, Structure
 

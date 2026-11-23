@@ -173,6 +173,8 @@ def main():
     finally:
         for m, fn in _orig.items():
             setattr(QtWidgets.QMessageBox, m, fn)
+        from mlcat.app import release_widgets
+        release_widgets()  # before interpreter exit (PySide6 6.12 crash on exit)
     print("\nINTEGRATION SMOKE: ALL PASS")
 
 
