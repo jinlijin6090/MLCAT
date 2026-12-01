@@ -90,7 +90,11 @@ class MplCanvas(QtWidgets.QWidget):
 
     def __init__(self, parent=None, projection=None):
         super().__init__(parent)
-        self.fig = Figure(figsize=(5, 4), tight_layout=True)
+        # fixed 100 dpi: an on-screen canvas is laid out in screen pixels, so a
+        # user's matplotlibrc `figure.dpi` (often 150-300 for notebooks/papers)
+        # must not scale its text and squeeze the layout; HiDPI screens are
+        # handled by Qt's device pixel ratio, image exports pass their own dpi
+        self.fig = Figure(figsize=(5, 4), dpi=100, tight_layout=True)
         self.fig.set_facecolor(_fig_bg())
         self.canvas = FigureCanvasQTAgg(self.fig)
         self.toolbar = NavigationToolbar2QT(self.canvas, self)
