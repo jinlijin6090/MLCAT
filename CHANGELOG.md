@@ -272,6 +272,20 @@ Intermetallic Nanoparticles"* (J. Li, G. Sly, M. J. Janik, Penn State).
   `.zip` extension.
 - Surfaces tab parameters wrap onto two rows, so nothing is clipped at the
   minimum window size.
+- With PySide6 6.12.0 the desktop app and the GUI self-tests could crash when
+  the interpreter exited (segmentation fault or "pure virtual method called"),
+  after all work had finished. PySide6 6.12.0 keeps some widgets marked as
+  Python-owned after Qt re-parents them, and its exit-time cleanup then
+  destroyed their windows twice. `mlcat` and the self-test tools now delete
+  their windows before Python exits (`mlcat.app.release_widgets`).
+- The plots inside the app no longer follow a `figure.dpi` set in the user's
+  matplotlibrc (often 150–300 for notebooks or papers), which rendered their
+  text at that scale and squeezed the layout (e.g. the Wulff tab's bar chart
+  lost its title and axis labels). On-screen canvases use 100 dpi; HiDPI
+  screens are still handled by Qt, and image exports keep their own dpi.
+- A duplicate `"Pt"` key in the slab viewer's covalent-radius table, an
+  annotation that referenced the lazily imported plotly module, and unused
+  imports in the tests.
 
 ### Removed
 - Adsorption-energy page (adsorbate building from SMILES, site detection,
